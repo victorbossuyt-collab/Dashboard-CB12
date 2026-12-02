@@ -1,0 +1,589 @@
+{
+ "tasks": {
+  "mwc3lsp514vq": {
+   "w": "Julie",
+   "l": "Prochaine tâche à définir (aucune entrée dans le carnet)",
+   "s": "todo",
+   "o": 9
+  },
+  "mwc3lsp51edy": {
+   "w": "Mathilde",
+   "l": "Organisation du châssis",
+   "s": "doing",
+   "o": 2
+  },
+  "mwc3lsp528k3": {
+   "w": "Valmon",
+   "l": "Code de direction de l’AGV",
+   "s": "doing",
+   "o": 3
+  },
+  "mwc3lsp59qyv": {
+   "w": "Yanis",
+   "l": "Calcul des actionneurs + correction CdCF",
+   "s": "done",
+   "o": 7
+  },
+  "mwc3lsp5ak1q": {
+   "w": "Victor",
+   "l": "Étude de force du châssis + sustainability",
+   "s": "doing",
+   "o": 0
+  },
+  "mwc3lsp5b1wm": {
+   "w": "Timothé",
+   "l": "Schéma électrique global AGV + bras",
+   "s": "done",
+   "o": 6
+  },
+  "mwc3lsp5c76a": {
+   "w": "Quantin",
+   "l": "Modélisation 3D du bras (suite)",
+   "s": "doing",
+   "o": 5
+  },
+  "mwc3lsp5m60j": {
+   "w": "Équipe",
+   "l": "Liste de matériel + budget validés avec les accompagnateurs",
+   "s": "doing",
+   "o": 10
+  },
+  "mwc3lsp5ns1t": {
+   "w": "Victor",
+   "l": "Agenda commun et dashboard PMO",
+   "s": "doing",
+   "o": 1
+  },
+  "mwc3lsp5seba": {
+   "w": "Valmon",
+   "l": "Modélisation 3D des composants",
+   "s": "done",
+   "o": 4
+  },
+  "mwc3lsp5sm97": {
+   "w": "Julie",
+   "l": "Cinématique 1R2T",
+   "s": "done",
+   "o": 8
+  },
+  "mwc3lsp5t6ss": {
+   "w": "Équipe",
+   "l": "Soutenance finale (08-09/12) et plan d’action",
+   "s": "todo",
+   "o": 11
+  },
+  "mwc3lsp5yhly": {
+   "w": "Équipe",
+   "l": "Kit projet et démarrage de la réalisation",
+   "s": "todo",
+   "o": 12
+  },
+  "mwvb8gy68s3i": {
+   "w": "Victor",
+   "l": "Justifier les choix électriques par les calculs de dimensionnement (puissance, batterie, hacheurs)",
+   "s": "todo",
+   "o": 17,
+   "tm": "AGV",
+   "m": "Électronique",
+   "e": "2026-12-04"
+  },
+  "mwvb8gy69wjj": {
+   "w": "Mathilde",
+   "l": "Moteurs AGV : ajouter résistance au roulement et accélération en pente de 12°. Vérifier que 0,343 N·m n’est pas le couple de blocage.",
+   "s": "todo",
+   "o": 20,
+   "tm": "AGV",
+   "m": "Mécanique",
+   "e": "2026-12-04"
+  },
+  "mwvb8gy6a7g1": {
+   "w": "Timothé",
+   "l": "Première version de l’architecture ROS2 : schéma bloc des nœuds et des communications (topics, actions, services). Pas de programmation.",
+   "s": "todo",
+   "o": 14,
+   "tm": "Bras",
+   "m": "Électronique",
+   "e": "2026-12-04"
+  },
+  "mwvb8gy6d55f": {
+   "w": "Julie",
+   "l": "Préhenseur : choisir le capteur qui vérifie la bonne saisie d’un objet",
+   "s": "todo",
+   "o": 19,
+   "tm": "Bras",
+   "m": "Électronique",
+   "e": "2026-12-04"
+  },
+  "mwvb8gy6ievr": {
+   "w": "Victor",
+   "l": "Adhérence, stabilité, basculement : centre de gravité, réactions sur les 4 roues, bras déployé avec charge max.",
+   "s": "todo",
+   "o": 21,
+   "tm": "AGV",
+   "m": "Mécanique",
+   "e": "2026-12-04"
+  },
+  "mwvb8gy6iqxo": {
+   "w": "Yanis",
+   "l": "Préhenseur : sélectionner le servomoteur d’actionnement (pas de Feetech)",
+   "s": "todo",
+   "o": 18,
+   "tm": "Bras",
+   "m": "Électronique",
+   "e": "2026-12-04"
+  },
+  "mwvb8gy6ooku": {
+   "w": "Quantin",
+   "l": "Nomenclature du matériel du bras avec le prix final (catalogues de nos fournisseurs)",
+   "s": "doing",
+   "o": 16,
+   "tm": "Bras",
+   "m": "Électronique",
+   "e": "2026-12-04"
+  },
+  "mwvb8gy6unar": {
+   "w": "Mathilde",
+   "l": "Nomenclature du matériel AGV avec le prix final (catalogues de nos fournisseurs)",
+   "s": "doing",
+   "o": 15,
+   "tm": "AGV",
+   "m": "Électronique",
+   "e": "2026-12-04"
+  },
+  "mwvb8gy6uocg": {
+   "w": "Valmon",
+   "l": "Schéma électrique de la solution retenue (AGV + bras)",
+   "s": "todo",
+   "o": 13,
+   "tm": "AGV",
+   "m": "Électronique",
+   "e": "2026-12-04"
+  },
+  "mwvb8gy71pju": {
+   "w": "Julie",
+   "l": "Roulement externe : justifier le choix et les efforts transmis",
+   "s": "todo",
+   "o": 36,
+   "tm": "Bras",
+   "m": "Mécanique",
+   "e": "2026-12-04"
+  },
+  "mwvb8gy736iz": {
+   "w": "Quantin",
+   "l": "Justifier les segments de 22 cm et 21 cm (positions de prise et de dépôt) et vérifier l’espace de travail",
+   "s": "todo",
+   "o": 31,
+   "tm": "Bras",
+   "m": "Mécanique",
+   "e": "2026-12-04"
+  },
+  "mwvb8gy73qd2": {
+   "w": "Julie",
+   "l": "Servo d’épaule : confirmer 17 kgf·cm à la tension réelle ; coefficient de sécurité 2,2 à confirmer",
+   "s": "todo",
+   "o": 26,
+   "tm": "Bras",
+   "m": "Mécanique",
+   "e": "2026-12-04"
+  },
+  "mwvb8gy73soz": {
+   "w": "Yanis",
+   "l": "Justifier la portée de 25 cm avec le couple réellement disponible",
+   "s": "todo",
+   "o": 38,
+   "tm": "Bras",
+   "m": "Mécanique",
+   "e": "2026-12-04"
+  },
+  "mwvb8gy74d5t": {
+   "w": "Timothé",
+   "l": "Masses des objets : harmoniser 10 g, 20-30 g et 30 g",
+   "s": "todo",
+   "o": 28,
+   "tm": "Bras",
+   "m": "Mécanique",
+   "e": "2026-12-04"
+  },
+  "mwvb8gy77o4w": {
+   "w": "Quantin",
+   "l": "Définir les dimensions réelles du bras à partir des calculs déjà faits",
+   "s": "todo",
+   "o": 24,
+   "tm": "Bras",
+   "m": "Mécanique",
+   "e": "2026-12-04"
+  },
+  "mwvb8gy79xa8": {
+   "w": "Yanis",
+   "l": "Pince : vérifier le frottement doigts/cube et la cohérence du couple de serrage (page 13)",
+   "s": "todo",
+   "o": 27,
+   "tm": "Bras",
+   "m": "Mécanique",
+   "e": "2026-12-04"
+  },
+  "mwvb8gy7acoz": {
+   "w": "Victor",
+   "l": "Glissement latéral et ripage : évaluer l’influence sur les couples en rotation",
+   "s": "todo",
+   "o": 30,
+   "m": "Mécanique",
+   "e": "2026-12-04"
+  },
+  "mwvb8gy7b52q": {
+   "w": "Timothé",
+   "l": "Harmoniser charge utile (30 g) et coefficients de sécurité ; vérifier la cohérence des contraintes et flèches avec le tableau comparatif",
+   "s": "todo",
+   "o": 39,
+   "tm": "Équipe",
+   "m": "Mécanique",
+   "e": "2026-12-04"
+  },
+  "mwvb8gy7bww2": {
+   "w": "Yanis",
+   "l": "Pince : vérifier la résistance des doigts et de leurs fixations",
+   "s": "todo",
+   "o": 37,
+   "tm": "Bras",
+   "m": "Mécanique",
+   "e": "2026-12-04"
+  },
+  "mwvb8gy7edx7": {
+   "w": "Julie",
+   "l": "Servo d’épaule : couple admissible en continu, inertie et accélérations angulaires",
+   "s": "todo",
+   "o": 35,
+   "tm": "Bras",
+   "m": "Mécanique",
+   "e": "2026-12-04"
+  },
+  "mwvb8gy7haee": {
+   "w": "Quantin",
+   "l": "Segments du bras : corriger la contrainte normale et l’incohérence 1,50 / 0,33 MPa ; matériau représentatif de l’impression 3D",
+   "s": "todo",
+   "o": 25,
+   "tm": "Bras",
+   "m": "Mécanique",
+   "e": "2026-12-04"
+  },
+  "mwvb8gy7i9jg": {
+   "w": "Victor",
+   "l": "Définir les dimensions réelles de l’AGV à partir des calculs déjà faits",
+   "s": "todo",
+   "o": 23,
+   "tm": "AGV",
+   "m": "Mécanique",
+   "e": "2026-12-04"
+  },
+  "mwvb8gy7nvzz": {
+   "w": "Timothé",
+   "l": "Choc latéral de 5 N : justifier l’hypothèse",
+   "s": "todo",
+   "o": 34,
+   "tm": "Bras",
+   "m": "Mécanique",
+   "e": "2026-12-04"
+  },
+  "mwvb8gy7uack": {
+   "w": "Timothé",
+   "l": "Vérifier les limites angulaires des servos, surtout bras replié",
+   "s": "todo",
+   "o": 33,
+   "tm": "Bras",
+   "m": "Mécanique",
+   "e": "2026-12-04"
+  },
+  "mwvb8gy7ucwa": {
+   "w": "Quantin",
+   "l": "Fixation des segments sur les palonniers : vérifier les concentrations de contraintes",
+   "s": "todo",
+   "o": 32,
+   "tm": "Bras",
+   "m": "Mécanique",
+   "e": "2026-12-04"
+  },
+  "mwvb8gy7xp63": {
+   "w": "Mathilde",
+   "l": "Moteurs AGV : vérifier la compatibilité vitesses/couples avec les courbes couple-vitesse des motoréducteurs",
+   "s": "todo",
+   "o": 29,
+   "tm": "AGV",
+   "m": "Mécanique",
+   "e": "2026-12-04"
+  },
+  "mwvb8gy7xriu": {
+   "w": "Victor",
+   "l": "Bilan de masse : harmoniser 1,6 kg et 0,370 kg, justifier les 4 kg",
+   "s": "todo",
+   "o": 22,
+   "m": "Mécanique",
+   "e": "2026-12-04"
+  }
+ },
+ "risks": {
+  "r0": {
+   "l": "Hacheur 12 → 6 V sous-dimensionné (LM2596S 3 A pour 9,18 A requis)",
+   "n": "Élevée",
+   "a": "Retenir un hacheur ≥ 10 A (Pololu D24V150F6 de la Revue 2) et corriger la liste",
+   "p": "Bras",
+   "o": 0
+  },
+  "r1": {
+   "l": "Autonomie batterie sous l’exigence",
+   "n": "Moyenne",
+   "a": "Valider la cible (10 ou 15 min) puis dimensionner",
+   "p": "Victor / Valmon",
+   "o": 1
+  },
+  "r2": {
+   "l": "Retard de livraison des composants",
+   "n": "Faible",
+   "a": "Commander dès validation du budget, utiliser d’abord le magasin",
+   "p": "Chef de projet",
+   "o": 2
+  },
+  "r3": {
+   "l": "Documents incohérents (numérotation des solutions, puissance, couleurs des cubes, dates)",
+   "n": "Moyenne",
+   "a": "Relecture croisée avant la soutenance blanche",
+   "p": "PMO",
+   "o": 3
+  },
+  "r4": {
+   "l": "Charge de fin d’année (soutenances 04 et 08-09/12)",
+   "n": "Moyenne",
+   "a": "Planning rétro à partir du 04/12",
+   "p": "PMO + CP",
+   "o": 4
+  },
+  "r5": {
+   "l": "Suivi individuel inégal dans le carnet",
+   "n": "Faible",
+   "a": "Une entrée par personne et par séance",
+   "p": "PMO",
+   "o": 5
+  }
+ },
+ "inds": {
+  "i0": {
+   "n": "Autonomie batterie (pire cas)",
+   "v": "12,85 min",
+   "c": "≥ 15 min (Revue 2) ; 10 min dans le CdC",
+   "st": "r",
+   "cm": "Liste officielle : 36 Wh pour 168,1 W, tout au maximum en permanence. L’autonomie réelle sera plus longue ; cible à valider.",
+   "o": 0
+  },
+  "i1": {
+   "n": "Courant de pointe batterie",
+   "v": "14,0 A",
+   "c": "≤ 20 A (fusible)",
+   "st": "g",
+   "cm": "Liste officielle (marge de 20 % incluse).",
+   "o": 1
+  },
+  "i2": {
+   "n": "Capacité moteur en pente 12° (4 roues)",
+   "v": "69 %",
+   "c": "< 100 %",
+   "st": "g",
+   "cm": "139 % à 2 roues motrices : 4RM retenu.",
+   "o": 2
+  },
+  "i3": {
+   "n": "Réserve de vitesse moteur",
+   "v": "≈ 37 %",
+   "c": "> 0 %",
+   "st": "g",
+   "cm": "21,8 rad/s sur 34,9 rad/s.",
+   "o": 3
+  },
+  "i4": {
+   "n": "Hauteur bras replié",
+   "v": "280 mm",
+   "c": "≤ 300 mm (+ marge 150 mm)",
+   "st": "g",
+   "cm": "",
+   "o": 4
+  },
+  "i5": {
+   "n": "Masse totale AGV + bras",
+   "v": "4,235 kg",
+   "c": "à suivre",
+   "st": "o",
+   "cm": "Électronique 1 785 g, châssis 1 350 g, bras 1 100 g.",
+   "o": 5
+  },
+  "i6": {
+   "n": "Puissance totale tirée sur la batterie",
+   "v": "168,1 W",
+   "c": "une seule valeur dans tous les documents",
+   "st": "o",
+   "cm": "Liste officielle : 168,1 W. Revue 2 : 164,2 W (diapo 11) et 158,91 W (diapo 34) : harmoniser.",
+   "o": 6
+  },
+  "i7": {
+   "n": "Contrainte de résistance à la traction du châssis",
+   "v": "?",
+   "c": "< 215 MPa",
+   "st": "o",
+   "cm": "",
+   "o": 7
+  },
+  "i8": {
+   "n": "Hacheur 12 V → 6 V (bras)",
+   "v": "3 A",
+   "c": "≥ 9,18 A requis",
+   "st": "r",
+   "cm": "LM2596S (3 A) INSUFFISANT dans la liste officielle ; la Revue 2 cite un Pololu D24V150F6 (15 A). Aligner la liste.",
+   "o": 8
+  }
+ },
+ "comps": {
+  "c0": {
+   "n": "Driver moteur Cytron 3 A (MDD3A)",
+   "q": "2",
+   "v": "12 V",
+   "i": "2,4 A",
+   "p": "28 g (les 2)",
+   "b": "OK",
+   "t": "AGV",
+   "o": 0
+  },
+  "c1": {
+   "n": "Hacheur 12 → 5 V Pololu D24V90F5",
+   "q": "1",
+   "v": "12 → 5 V",
+   "i": "7,02 A",
+   "p": "5 g",
+   "b": "OK",
+   "t": "AGV",
+   "o": 1
+  },
+  "c10": {
+   "n": "Moteur JGB37-520 avec encodeur, 333 tr/min",
+   "q": "4",
+   "v": "12 V",
+   "i": "1,2 A chacun",
+   "p": "680 g (les 4)",
+   "b": "OK",
+   "t": "AGV",
+   "o": 10
+  },
+  "c11": {
+   "n": "Servomoteur SCS15",
+   "q": "3",
+   "v": "6 V",
+   "i": "3 A (les 3)",
+   "p": "168 g (les 3)",
+   "b": "OK",
+   "t": "Bras",
+   "o": 11
+  },
+  "c12": {
+   "n": "FE-URT-1",
+   "q": "1",
+   "v": "6 V",
+   "i": "0,18 A",
+   "p": "7 g",
+   "b": "OK",
+   "t": "Bras",
+   "o": 12
+  },
+  "c13": {
+   "n": "Micro-servo de pince 9 g",
+   "q": "1",
+   "v": "5 V",
+   "i": "0,66 A",
+   "p": "9 g",
+   "b": "OK",
+   "t": "Bras",
+   "o": 13
+  },
+  "c2": {
+   "n": "Hacheur 12 → 6 V LM2596S",
+   "q": "1",
+   "v": "12 → 6 V",
+   "i": "9,18 A",
+   "p": "11 à 18 g",
+   "b": "Insuffisant",
+   "t": "Bras",
+   "o": 2
+  },
+  "c3": {
+   "n": "Hacheur 12 → 3,3 V",
+   "q": "1",
+   "v": "12 → 3,3 V",
+   "i": "0,55 A",
+   "p": "1 g",
+   "b": "OK",
+   "t": "AGV",
+   "o": 3
+  },
+  "c4": {
+   "n": "Raspberry Pi 5 8 Go",
+   "q": "1",
+   "v": "5 V",
+   "i": "6 A",
+   "p": "46 g",
+   "b": "OK",
+   "t": "AGV",
+   "o": 4
+  },
+  "c5": {
+   "n": "Caméra 1,6 MP",
+   "q": "1",
+   "v": "3,3 V",
+   "i": "0,40 A",
+   "p": "34 g",
+   "b": "OK",
+   "t": "AGV",
+   "o": 5
+  },
+  "c6": {
+   "n": "LiDAR YDLIDAR X4 Pro",
+   "q": "1",
+   "v": "5 V",
+   "i": "0,46 A",
+   "p": "178 g",
+   "b": "OK",
+   "t": "AGV",
+   "o": 6
+  },
+  "c7": {
+   "n": "IMU BNO055",
+   "q": "1",
+   "v": "3,3 V",
+   "i": "0,015 A",
+   "p": "3 g",
+   "b": "OK",
+   "t": "AGV",
+   "o": 7
+  },
+  "c8": {
+   "n": "ESP32 NodeMCU",
+   "q": "1",
+   "v": "3,3 V",
+   "i": "0,29 A",
+   "p": "10 g",
+   "b": "OK",
+   "t": "AGV",
+   "o": 8
+  },
+  "c9": {
+   "n": "Level shifter 5 V ↔ 3,3 V",
+   "q": "1",
+   "v": "5 → 3,3 V",
+   "i": "0,26 A",
+   "p": "10 g",
+   "b": "OK",
+   "t": "AGV",
+   "o": 9
+  }
+ },
+ "cons": {
+  "2026-12-04": {
+   "txt": "PARTIE ÉLECTRIQUE\nLa soutenance porte uniquement sur la solution électrique retenue.\nChaque choix est justifié par les calculs de dimensionnement électrique.\nÀ présenter :\n- Le schéma électrique de la solution retenue.\n- La première version de l’architecture ROS2 : un schéma bloc des nœuds et des communications (topics, actions, services), comme avec rqt_graph. Aucune programmation à ce stade.\n- La nomenclature du matériel avec le prix final, uniquement avec les catalogues de nos fournisseurs.\nTechnologie du préhenseur :\n- Sélectionner le servomoteur d’actionnement. Pas de Feetech : surdimensionné et hors stock chez nos fournisseurs.\n- Choisir le capteur qui vérifie la bonne saisie d’un objet.\n\nPARTIE MÉCANIQUE\nExploiter les calculs de dimensionnement mécanique déjà réalisés.\nDéfinir les dimensions réelles de la solution.\nNe pas reprendre les calculs en détail.\nTraiter en priorité les remarques sur la solution retenue (ci-dessous).\n\nREMARQUES DU PROFESSEUR SUR LA DERNIÈRE REVUE (mécanique)\nÀ ce stade du projet, je vous demande de prendre en compte en priorité les remarques concernant la solution retenue, afin de corriger et de compléter son dimensionnement mécanique. Les remarques relatives aux solutions non retenues vous sont communiquées à titre pédagogique, sans nécessité de reprendre leurs études.\n\n1. Solution retenue – AGV à quatre roues motrices\n\n1.1. Dimensionnement des moteurs\nLe couple théorique de 0,0714 N·m par roue est correctement calculé à partir de la seule composante du poids parallèle à la pente. Cependant, cette valeur ne représente pas le couple total nécessaire en fonctionnement.\n- Compléter le calcul du couple moteur en tenant compte de la résistance au roulement et des efforts d'accélération, particulièrement lors du démarrage sur une pente de 12°.\n- Vérifier que le couple de 0,343 N·m annoncé pour le motoréducteur JGB37-520 correspond bien au couple disponible à la vitesse de fonctionnement considérée et non au couple de blocage.\n- Justifier la masse totale de 4 kg retenue dans les calculs à partir du bilan de masse définitif de l'ensemble AGV + bras robotisé.\n- Vérifier la compatibilité des vitesses et des couples nécessaires avec les caractéristiques couple-vitesse des motoréducteurs imposés.\n\n1.2. Cinématique et comportement de l'AGV\n- Prendre en compte les phénomènes de glissement latéral et de ripage des roues lors des changements de direction.\n- Évaluer leur influence sur les couples moteurs nécessaires lors des manœuvres de rotation.\n- Vérifier que les performances cinématiques annoncées restent compatibles avec les capacités réelles des moteurs.\n\n1.3. Adhérence et stabilité de l'AGV\n- Compléter l'étude mécanique par une vérification de l'adhérence et de la stabilité sur une pente de 12°, ces deux critères faisant partie du cahier des charges.\n- Déterminer la position du centre de gravité de l'ensemble AGV + bras robotisé dans les différentes configurations de fonctionnement.\n- Vérifier la répartition des réactions normales sur les quatre roues.\n- Vérifier que l'adhérence disponible permet de transmettre les efforts de traction nécessaires.\n- Vérifier le risque de basculement de l'ensemble lorsque le bras est déployé avec sa charge maximale.\n\n2. Solution retenue – Bras robotisé à trois rotations (3R)\n\n2.1. Étude cinématique et géométrique\nLes modèles cinématiques direct et inverse sont correctement établis et les exemples numériques présentés sont cohérents. Ces éléments peuvent être conservés.\n- Justifier les longueurs de 22 cm et 21 cm retenues pour les segments à partir des positions réelles de prise et de dépôt des cubes.\n- Vérifier les limites angulaires des servomoteurs, particulièrement dans les configurations repliées du bras.\n- Vérifier que l'espace de travail du bras couvre l'ensemble des positions nécessaires à la mission, en tenant compte de l'encombrement réel des composants.\n\n2.2. Résistance mécanique et rigidité des segments\nLes calculs des caractéristiques géométriques des sections creuses sont globalement cohérents. Toutefois, les points suivants sont à revoir :\n- Revoir l'utilisation de la formule de calcul de la contrainte normale. L'effort normal doit correspondre à la projection des forces sur l'axe longitudinal du segment. En position horizontale, les charges gravitationnelles génèrent principalement des efforts tranchants et des moments fléchissants.\n- Corriger l'incohérence dans le calcul du coefficient de sécurité du segment 1 sous choc latéral : la contrainte annoncée est de 1,50 MPa, alors que la formule présentée utilise une valeur de 0,33 MPa au dénominateur.\n- Justifier l'hypothèse d'un choc latéral de 5 N utilisée pour vérifier la résistance mécanique des segments et de la pince.\n- Vérifier les conditions de fixation des segments sur les palonniers des servomoteurs, ces zones pouvant présenter des concentrations de contraintes.\n- Vérifier que les propriétés mécaniques du matériau utilisées dans les calculs sont représentatives des pièces fabriquées par impression 3D FDM, notamment en tenant compte de l'orientation d'impression et du taux de remplissage.\n- Justifier les valeurs des flèches annoncées et vérifier leur compatibilité avec la précision nécessaire à la manipulation des cubes.\n\n2.3. Dimensionnement des articulations et des actionneurs\n- Vérifier la valeur du couple disponible du servomoteur SCS15 utilisée dans le dimensionnement. La valeur annoncée de 17 kgf·cm doit être confirmée à la tension réelle d'alimentation.\n- Distinguer le couple maximal annoncé par le constructeur du couple admissible en fonctionnement continu, particulièrement pour l'articulation de l'épaule.\n- Revoir la validation du servomoteur de l'épaule : le coefficient de sécurité calculé de 2,2 reste conditionné par les caractéristiques réelles du servomoteur.\n- Vérifier la prise en compte des effets d'inertie et des accélérations angulaires dans le calcul des couples de dimensionnement.\n- Justifier le choix du roulement externe et vérifier les efforts réellement transmis au roulement ainsi qu'à son support.\n\n2.4. Dimensionnement mécanique de la pince\n- Vérifier le dimensionnement du mécanisme de serrage de la pince, notamment la valeur du coefficient de frottement utilisée entre les doigts de la pince et le cube.\n- Vérifier que l'effort de serrage permet de maintenir le cube pendant les mouvements du bras, notamment lors des phases d'accélération et de décélération.\n- Vérifier la cohérence du couple de serrage indiqué dans les calculs avec celui présenté dans le tableau récapitulatif de la page 13.\n- Vérifier la résistance mécanique des doigts de la pince et de leurs fixations.\n\n2.5. Bilan de masse et stabilité de l'ensemble\n- Corriger l'incohérence entre la masse du bras annoncée dans la partie AGV (1,6 kg) et celle calculée dans la partie bras robotisé (0,370 kg).\n- Harmoniser le bilan de masse pour l'ensemble de l'étude mécanique.\n- Vérifier que les masses de tous les éléments mécaniques sont prises en compte, notamment les fixations, les roulements, les supports et les éléments de transmission.\n- Vérifier la stabilité de l'ensemble dans les configurations les plus défavorables : bras déployé, charge maximale, déplacement de l'AGV et franchissement de la pente.\n- Justifier la portée maximale de 25 cm devant l'AGV en fonction du couple réellement disponible aux articulations et des contraintes géométriques du système.\n\n3. Comparaison et justification du choix définitif\nLa comparaison quantitative des trois solutions est pertinente et doit être conservée. Néanmoins, certaines hypothèses et certains résultats nécessitent d'être harmonisés.\n- Harmoniser les masses des objets utilisées dans les différents dimensionnements : 10 g dans certaines études, 20 à 30 g dans d'autres, puis 30 g dans la comparaison finale.\n- Vérifier que les coefficients de sécurité comparés sont calculés à partir d'une même charge utile pour les trois solutions.\n- Revoir la validation de la solution 1 avec une charge utile de 30 g : le couple de dimensionnement annoncé est pratiquement égal au couple maximal supposé disponible. La marge réelle doit être vérifiée avant de valider définitivement la portée du bras.\n- Vérifier la cohérence des valeurs de contraintes, de flèches et de coefficients de sécurité entre les études individuelles et le tableau comparatif.\n- Confirmer la pertinence du choix définitif à partir des résultats corrigés du dimensionnement mécanique.\n\nPour la suite du projet, une attention particulière devra être portée à la correction du bilan de masse, au dimensionnement complet des moteurs de l'AGV, à la validation du servomoteur de l'épaule ainsi qu'à la résistance mécanique et à la rigidité des segments du bras. Ces éléments doivent être vérifiés avant de poursuivre la conception détaillée et la fabrication."
+  }
+ },
+ "har": {}
+}

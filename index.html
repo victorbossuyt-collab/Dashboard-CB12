@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard CB12</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f4f1;--card:#fff;--tx:#222;--mu:#6b6b6b;--bd:#e4e0da;--or:#f59a23;--ok:#2e8b57;--wa:#d98a00;--ko:#c0392b;--okb:#e3f3ea;--wab:#fdf0d5;--kob:#f9e0dd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171717;--card:#222;--tx:#eee;--mu:#a0a0a0;--bd:#383838;--okb:#1d3a2b;--wab:#3d3114;--kob:#47211d}}
+:root[data-theme="dark"]{--bg:#171717;--card:#222;--tx:#eee;--mu:#a0a0a0;--bd:#383838;--okb:#1d3a2b;--wab:#3d3114;--kob:#47211d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{display:flex;flex-direction:column;margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;padding:16px}
+h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 10px;color:var(--or)}
+.sub{color:var(--mu);font-size:13px;margin:2px 0 14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin-bottom:12px;max-width:100%}
+.grid .card{margin:0}
+.k{font-size:28px;font-weight:700}.l{font-size:12px;color:var(--mu)}
+.bar{height:8px;background:var(--bd);border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--or)}
+.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--bd);font-size:13px;vertical-align:top}
+th{color:var(--mu);font-weight:600}
+.pill{display:inline-block;border-radius:12px;padding:1px 9px;font-size:12px;border:0;cursor:pointer;font-family:inherit;color:var(--tx)}
+.s-todo{background:var(--kob)}.s-doing{background:var(--wab)}.s-done{background:var(--okb)}
+.g{background:var(--okb)}.o{background:var(--wab)}.r{background:var(--kob)}
+.tl{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.j{min-width:104px;border:1px solid var(--bd);border-radius:8px;padding:6px 8px;font-size:12px}
+.j.done{background:var(--okb)}.j.next{border:2px solid var(--or)}
+input,textarea,select,button.b{font:inherit;border:1px solid var(--bd);border-radius:6px;padding:6px;background:var(--bg);color:var(--tx);max-width:100%}
+textarea{width:100%;min-height:60px}
+button.b{background:var(--or);color:#222;border:0;cursor:pointer;font-weight:600;padding:7px 12px}
+.tabs button{margin-right:4px}
+.note{font-size:12px;color:var(--mu)}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.two table{min-width:0}h3{font-size:14px;margin:16px 0 6px}td input{width:100%;min-width:70px}.nm td:first-child{width:34%;color:var(--mu)}.pn{background:var(--bg);font-weight:700}.add{margin-top:8px}.gh1 td{color:var(--or);font-weight:700;font-size:14px;border-bottom:2px solid var(--or);padding-top:14px}.gh2 td{color:var(--mu);font-weight:600;background:var(--bg)}td select{max-width:130px}.sync{cursor:default;background:var(--bd)}.sync.on{background:var(--okb)}.sync.off{background:var(--wab)}.ro .add,.ro .rwo{display:none}.ro input:not(#tok):not(#repo),.ro select:not(#flt),.ro textarea:not(#bk),.ro .pill:not(.sync){pointer-events:none}.ro textarea,.ro td input{background:transparent;border-color:transparent}.banner{background:var(--wab);border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:13px}details summary{cursor:pointer;color:var(--mu);font-size:13px}</style></head><body>
+<h1>Dashboard – Carrius Bracchium 12 (CB12)</h1>
+<div class="sub">Groupe 1 · AGV 4 roues motrices + bras 3R · <span id="today"></span> · <span class="pill sync" id="sync">Chargement…</span></div>
+<div class="banner" id="msg" style="display:none"></div>
+<div class="grid" id="kpis"></div>
+<div class="card" id="vbar" style="display:none"><button class="b" onclick="home()">← Retour à l’accueil</button> <b id="vt" style="margin-left:8px"></b></div>
+<div class="card" id="cJal"><h2>Jalons</h2><div class="tl" id="tl"></div><p class="note">Clique sur une échéance pour voir ses consignes et ses tâches.</p></div>
+<div class="card" id="cCons" style="display:none"><h2>Consignes / demandes</h2><p class="note">Texte partagé : colle ici les consignes des profs pour cette échéance.</p><textarea id="cons" style="min-height:420px"></textarea></div>
+<div class="card" id="cRisk"><h2>Risques</h2><div class="sc"><table id="risks"></table></div><button class="b add" onclick="addR()">+ Ajouter un risque</button></div>
+<div class="card" id="cTask"><h2>Tâches par personne</h2>
+<select id="flt"><option value="">Toute l’équipe</option><option>AGV</option><option>Bras</option><option>Équipe</option></select>
+<div class="sc"><table id="tasks"></table></div><button class="b add" onclick="addT()">+ Ajouter une tâche</button>
+<p class="note">Classées par équipe puis par domaine ; dans chaque groupe : À faire en haut, En cours au milieu, Fait en bas. Clique sur un statut pour le changer.</p><datalist id="nm"></datalist></div>
+<div class="card" id="cInd"><h2>Indicateurs techniques (Revue 2 et fiche technique)</h2><div class="sc"><table id="tech"></table></div><button class="b add" onclick="addI()">+ Ajouter un indicateur</button>
+<p class="note">Vert = conforme au CdC · Orange = à surveiller · Rouge = écart à traiter avant la soutenance blanche. Clique sur un statut pour le changer.</p></div>
+<div class="card" id="cComp"><h2>Composants retenus</h2><h3>AGV</h3><div class="sc"><table id="compA"></table></div><button class="b add" onclick="addC('AGV')">+ Ajouter un composant AGV</button><h3>Bras robotisé</h3><div class="sc"><table id="compB"></table></div><button class="b add" onclick="addC('Bras')">+ Ajouter un composant bras</button><p class="note">Source de départ : Liste_composants_officielle.xlsx.</p></div>
+<div class="card" id="cHar" style="display:none"><h2>Harmonisation des travaux</h2><p>Date choisie pour harmoniser : <input type="date" id="hd"></p><textarea id="hn" style="min-height:120px" placeholder="Ce que chacun a fait, ce qu’il reste à harmoniser, décisions prises…"></textarea></div>
+<div class="card" id="cSave"><h2>Connexion GitHub et sauvegarde</h2>
+<div id="repoBox" style="display:none"><p>Dépôt GitHub (propriétaire/dépôt) : <input id="repo" placeholder="cb12-icam/dashboard"> <button class="b" onclick="setRepo()">Valider</button></p><p class="note">Cette case n’apparaît que si la page n’est pas ouverte depuis son adresse github.io.</p></div>
+<p class="note">Dépôt : <b id="repoName"></b>. Chaque modification est enregistrée dans data.json environ 2 secondes après ton clic. La page se met à jour toute seule toutes les 20 secondes.</p>
+<p id="who" class="note"></p>
+<p id="lin"><input type="password" id="tok" placeholder="Colle ici ton jeton GitHub (ghp_…)" style="min-width:260px"> <button class="b" onclick="login($('tok').value.trim())">Se connecter</button></p>
+<p id="lout" style="display:none"><button class="b" onclick="logout()">Se déconnecter</button></p>
+<details><summary>Reprise d’un ancien export / copie de secours</summary>
+<p class="note">L’historique complet est déjà dans GitHub (onglet Commits du dépôt). « Remplacer par cet export » remplace tout le contenu par le texte collé.</p>
+<textarea id="bk"></textarea><p><button class="b" onclick="exp()">Copie de secours</button> <button class="b rwo" onclick="impOld()">Remplacer par cet export</button></p></details></div>
+<script>
+var TODAY=new Date();TODAY.setHours(0,0,0,0);
+function $(i){return document.getElementById(i)}
+$('today').textContent='mis à jour le '+TODAY.toLocaleDateString('fr-FR');
+function e(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+var J=[["2026-09-04","Lancement projet"],["2026-09-07","Brainstorming CdC"],["2026-09-14","Étapes du projet"],["2026-09-21","3 solutions préliminaires"],["2026-10-01","Dépôt CdC final"],["2026-10-09","Revue 1"],["2026-10-14","Évaluation par les pairs"],["2026-10-19","Revue matériaux et méca"],["2026-10-30","Fiche technique"],["2026-11-06","Revue 2"],["2026-12-04","Soutenance blanche"],["2026-12-09","Soutenance finale"],["2026-12-16","Kit projet / réalisation"],["2027-01-04","Convivialité projet"],["2027-01-26","Point d’étape prototypage"]];
+J=J.filter(function(j){return new Date(j[0])>=TODAY});
+var TEAM={Victor:'AGV',Valmon:'AGV',Mathilde:'AGV',Yanis:'Bras',Quantin:'Bras','Timothé':'Bras',Julie:'Bras'},NAMES=Object.keys(TEAM);
+$('nm').innerHTML=NAMES.concat(['Équipe']).map(function(n){return'<option value="'+e(n)+'">'}).join('');
+var LAB={todo:'À faire',doing:'En cours',done:'Fait'},ORD=['todo','doing','done'],CUR=null;
+var ELEC=/élec|schéma|ROS|nomenclature|capteur|servomoteur|code|programme|batterie|puissance|actionneur|budget|matériel/i;
+function tmOf(t){return t.tm||TEAM[t.w]||(/Préhenseur/.test(t.l)?'Bras':'Équipe')}
+function mOf(t){return t.m||(ELEC.test(t.l||'')?'Électronique':'Mécanique')}
+function opts(a,v){return a.map(function(o){return'<option'+(o==v?' selected':'')+'>'+e(o)+'</option>'}).join('')}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+
+/* ---------- stockage GitHub (data.json du dépôt) ---------- */
+var COLLS=['tasks','risks','inds','comps','cons','har'],C={},RO=true,PENDING=[],BASE=null,SHA=null,SAVING=false,ST=null,TOK='',LOGIN='';
+COLLS.forEach(function(c){C[c]={}});
+var REPO=(function(){var h=location.hostname,m=h.match(/^([^.]+)\.github\.io$/i),p=location.pathname.split('/').filter(Boolean);
+if(m&&p.length&&!/\.html?$/i.test(p[0]))return{o:m[1],r:p[0]};try{var v=JSON.parse(localStorage.getItem('cb12-repo')||'null');if(v)return v}catch(x){}return null})();
+var FILE='data.json',BR='main',API='https://api.github.com';
+function list(c){return Object.keys(C[c]).map(function(id){var d=C[c][id];var x={};for(var k in d)x[k]=d[k];x.id=id;return x}).sort(function(a,b){return(a.o||0)-(b.o||0)||(a.id<b.id?-1:1)})}
+function clean(d){return JSON.parse(JSON.stringify(d))}
+function empty(){var o={};COLLS.forEach(function(c){o[c]={}});return o}
+function apply(base,ops){var o=clean(base||empty());COLLS.forEach(function(c){o[c]=o[c]||{}});ops.forEach(function(op){if(op[2])o[op[0]][op[1]]=clean(op[2]);else delete o[op[0]][op[1]]});return o}
+function write(c,id,data,how){if(RO){note('Connecte-toi avec ton jeton GitHub (bloc « Connexion GitHub » en bas) pour modifier.');draw(c,true);return}
+PENDING.push([c,id,data?clean(data):null]);if(data)C[c][id]=clean(data);else delete C[c][id];if(how!='quiet')draw(c,true);schedule()}
+function patch(c,id,f,how){var d=clean(C[c][id]||{});for(var k in f){if(f[k]===undefined)delete d[k];else d[k]=f[k]}write(c,id,d,how)}
+function del(c,id){write(c,id,null)}
+var PEND={};
+function draw(c,force){var R={tasks:[['cTask',rT]],risks:[['cRisk',rR]],inds:[['cInd',rD]],comps:[['cComp',rC]],cons:[['cCons',rCons]],har:[['cHar',rHar]]}[c];
+R.forEach(function(r){var el=$(r[0]),a=document.activeElement;
+if(!force&&el.contains(a)&&a.tagName!='BUTTON'){PEND[r[0]]=r[1];return}r[1]()});kpis()}
+document.addEventListener('focusout',function(){setTimeout(function(){for(var k in PEND){var el=$(k);if(!el.contains(document.activeElement)){var f=PEND[k];delete PEND[k];f();kpis()}}},50)});
+function note(t){$('msg').textContent=t;$('msg').style.display=t?'':'none'}
+function setRO(v){RO=v;document.body.classList.toggle('ro',v);['cons','hd','hn'].forEach(function(i){$(i).readOnly=v})}
+function sync(t,cl){$('sync').textContent=t;$('sync').className='pill sync '+(cl||'')}
+function hdr(){var h={'Accept':'application/vnd.github+json'};if(TOK)h.Authorization='Bearer '+TOK;return h}
+function b64d(s){var b=atob(s.replace(/\s/g,''));var u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new TextDecoder().decode(u)}
+function b64e(s){var u=new TextEncoder().encode(s),b='';for(var i=0;i<u.length;i+=8192)b+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(b)}
+function url(){return API+'/repos/'+REPO.o+'/'+REPO.r+'/contents/'+FILE}
+function hm(){return new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}
+async function fetchRemote(){var r=await fetch(url()+'?ref='+BR+'&t='+Date.now(),{headers:hdr(),cache:'no-store'});
+if(r.status==404)return{data:empty(),sha:null};if(!r.ok)throw{status:r.status};var j=await r.json();return{data:JSON.parse(b64d(j.content)),sha:j.sha}}
+function redraw(force){COLLS.forEach(function(c){draw(c,force)})}
+async function pull(force){if(!REPO)return;try{var x=await fetchRemote();if(x.sha!==SHA||force){BASE=x.data;SHA=x.sha;var n=apply(BASE,PENDING);COLLS.forEach(function(c){C[c]=n[c]});redraw(force)}
+if(!PENDING.length&&!SAVING)sync(RO?'● Lecture seule (non connecté)':'● À jour · '+hm(),RO?'off':'on');return true}
+catch(e){sync(e&&e.status==403?'● GitHub limite les requêtes, réessai bientôt':e&&e.status==401?'● Jeton refusé':'● Hors connexion','off');if(e&&e.status==401)logout();return false}}
+function schedule(){sync('● Enregistrement…','off');clearTimeout(ST);ST=setTimeout(save,1500)}
+function wait(ms){return new Promise(function(f){setTimeout(f,ms)})}
+async function save(){if(SAVING||!PENDING.length)return;SAVING=true;var tries=0;
+while(PENDING.length&&tries<5){var ops=PENDING.slice(),body=apply(BASE,ops),q={message:'Dashboard : modification'+(LOGIN?' par '+LOGIN:''),content:b64e(JSON.stringify(body,null,1)),branch:BR};if(SHA)q.sha=SHA;
+try{var r=await fetch(url(),{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},hdr()),body:JSON.stringify(q)});
+if(r.ok){var j=await r.json();SHA=j.content.sha;BASE=body;PENDING.splice(0,ops.length);continue}
+if(r.status==409||r.status==422){tries++;await pull();continue}
+if(r.status==401||r.status==403||r.status==404){note('GitHub a refusé l’enregistrement (code '+r.status+'). Vérifie ton jeton et que tu es bien collaborateur du dépôt. Tes dernières modifications ne sont pas enregistrées.');break}
+tries++;await wait(1500)}catch(x){tries++;await wait(2000)}}
+SAVING=false;if(PENDING.length)sync('● Modifications non enregistrées','off');else sync('● Enregistré · '+hm(),'on')}
+window.addEventListener('beforeunload',function(ev){if(PENDING.length){ev.preventDefault();ev.returnValue=''}});
+async function login(t){if(!t)return false;TOK=t;var r;try{r=await fetch(API+'/user',{headers:hdr()})}catch(x){r=null}
+if(!r||!r.ok){TOK='';setRO(true);$('who').textContent='Jeton refusé : vérifie-le puis recommence.';return false}
+LOGIN=(await r.json()).login;try{localStorage.setItem('cb12-gh-token',t)}catch(x){}
+setRO(false);$('who').textContent='Connecté en tant que '+LOGIN+'.';$('tok').value='';$('lin').style.display='none';$('lout').style.display='';note('');return true}
+function logout(){TOK='';LOGIN='';try{localStorage.removeItem('cb12-gh-token')}catch(x){}setRO(true);$('who').textContent='Non connecté : tu peux lire, pas modifier.';$('lin').style.display='';$('lout').style.display='none'}
+function setRepo(){var v=$('repo').value.trim().split('/');if(v.length!=2){alert('Écris propriétaire/dépôt, par exemple cb12-icam/dashboard');return}REPO={o:v[0],r:v[1]};try{localStorage.setItem('cb12-repo',JSON.stringify(REPO))}catch(x){}location.reload()}
+async function boot(){setRO(true);if(!REPO){$('repoBox').style.display='';sync('● Dépôt non configuré','off');return}
+$('repoName').textContent=REPO.o+'/'+REPO.r;var t='';try{t=localStorage.getItem('cb12-gh-token')||''}catch(x){}
+if(t)await login(t);else logout();await pull(true);
+setInterval(function(){if(!document.hidden&&!SAVING)pull()},TOK?20000:90000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&!SAVING)pull()})}
+
+/* ---------- jalons + vue échéance ---------- */
+function rJ(){var tl='';J.forEach(function(j,i){var d=new Date(j[0]),diff=Math.round((d-TODAY)/864e5);
+tl+='<div class="j'+(i==0?' next':'')+'" title="Voir cette échéance" style="cursor:pointer" onclick="openE(\''+j[0]+'\')"><b>'+d.toLocaleDateString('fr-FR',{day:'2-digit',month:'short'})+'</b><br>'+e(j[1])+'<br>J-'+diff+'</div>'});$('tl').innerHTML=tl}
+var HOME=['vbar','kpis','cJal','cRisk','cTask','cInd','cComp','cSave'],VIEW=['vbar','cJal','cCons','cTask','cRisk','cInd','cHar'],ALL=['vbar','kpis','cJal','cCons','cRisk','cTask','cInd','cComp','cHar','cSave'];
+function layout(L){ALL.forEach(function(i){var k=L.indexOf(i);$(i).style.display=k<0?'none':'';$(i).style.order=k<0?'':k});$('vbar').style.display=CUR?'':'none'}
+function openE(d){CUR=d;var j=J.filter(function(x){return x[0]==d})[0],df=Math.round((new Date(d)-TODAY)/864e5);
+$('vt').textContent=new Date(d).toLocaleDateString('fr-FR',{day:'2-digit',month:'short'})+' – '+(j?j[1]:'')+' (J-'+df+')';
+layout(VIEW);rCons();rHar();rT();window.scrollTo(0,0)}
+function home(){CUR=null;layout(HOME);rT();window.scrollTo(0,0)}
+function rCons(){if(CUR&&document.activeElement!==$('cons'))$('cons').value=(C.cons[CUR]||{}).txt||''}
+function rHar(){if(!CUR)return;var h=C.har[CUR]||{};if(document.activeElement!==$('hd'))$('hd').value=h.d||'';if(document.activeElement!==$('hn'))$('hn').value=h.n||''}
+$('cons').onchange=function(){if(CUR)write('cons',CUR,{txt:this.value},'quiet')};
+function sh(){if(CUR)write('har',CUR,{d:$('hd').value,n:$('hn').value},'quiet')}
+$('hd').onchange=sh;$('hn').onchange=sh;
+
+/* ---------- tâches ---------- */
+function trow(t){var q="'"+t.id+"'";return'<tr><td><input list="nm" value="'+e(t.w)+'" onchange="ETw('+q+',this.value)"></td><td><select onchange="ET('+q+',\'tm\',this.value)">'+opts(['AGV','Bras','Équipe'],tmOf(t))+'</select></td><td><select onchange="ET('+q+',\'m\',this.value)">'+opts(['Électronique','Mécanique'],mOf(t))+'</select></td><td><input value="'+e(t.l)+'" style="min-width:200px" onchange="ET('+q+',\'l\',this.value,1)"></td><td><button class="pill s-'+e(t.s)+'" onclick="CT('+q+')">'+(LAB[t.s]||'À faire')+'</button></td><td><button class="pill" title="Supprimer" onclick="delT('+q+')">✕</button></td></tr>'}
+function rT(){var f=$('flt').value,h='<tr><th>Qui</th><th>Équipe</th><th>Domaine</th><th>Tâche</th><th>Statut</th><th></th></tr>',O={todo:0,doing:1,done:2},all=list('tasks');
+['AGV','Bras','Équipe'].forEach(function(tm){if(f&&f!=tm)return;
+var L=all.filter(function(t){return tmOf(t)==tm&&(!CUR||t.e==CUR)});
+if((tm=='Équipe'||CUR)&&!L.length)return;
+h+='<tr class="gh1"><td colspan="6">'+(tm=='Équipe'?'Équipe (transversal)':'Équipe '+tm)+'</td></tr>';
+['Électronique','Mécanique'].forEach(function(d){var M=L.filter(function(t){return mOf(t)==d});if((CUR||tm=='Équipe')&&!M.length)return;
+M.sort(function(a,b){return(O[a.s]||0)-(O[b.s]||0)});
+h+='<tr class="gh2"><td colspan="6">'+d+'</td></tr>';
+if(!M.length)h+='<tr><td colspan="6" class="note">Aucune tâche</td></tr>';
+M.forEach(function(t){h+=trow(t)})})});
+$('tasks').innerHTML=h}
+function ETw(id,v){var f={w:v};if(TEAM[v])f.tm=undefined;patch('tasks',id,f)}
+function ET(id,k,v,quiet){var f={};f[k]=v;patch('tasks',id,f,quiet?'quiet':'')}
+function CT(id){var t=C.tasks[id];if(!t)return;patch('tasks',id,{s:ORD[(ORD.indexOf(t.s)+1)%3]})}
+function delT(id){del('tasks',id)}
+function addT(){var d={w:'Équipe',l:'Nouvelle tâche',s:'todo',o:Date.now()};if(CUR)d.e=CUR;write('tasks',uid(),d)}
+$('flt').onchange=rT;
+
+/* ---------- risques ---------- */
+var LV={'Élevée':'r','Moyenne':'o','Faible':'g'},NX={'Élevée':'Moyenne','Moyenne':'Faible','Faible':'Élevée'};
+function rR(){var x='<tr><th>Risque</th><th>Niveau</th><th>Action</th><th>Pilote</th><th></th></tr>';list('risks').forEach(function(r){var q="'"+r.id+"'",l=LV[r.n]?r.n:'Moyenne';
+x+='<tr><td><input value="'+e(r.l)+'" style="min-width:220px" onchange="EF(\'risks\','+q+',\'l\',this.value)"></td><td><button class="pill '+LV[l]+'" title="Changer le niveau" onclick="CR('+q+')">'+l+'</button></td><td><input value="'+e(r.a)+'" style="min-width:220px" onchange="EF(\'risks\','+q+',\'a\',this.value)"></td><td><input value="'+e(r.p)+'" onchange="EF(\'risks\','+q+',\'p\',this.value)"></td><td><button class="pill" title="Supprimer" onclick="del(\'risks\','+q+')">✕</button></td></tr>'});$('risks').innerHTML=x}
+function EF(c,id,k,v){var f={};f[k]=v;patch(c,id,f,'quiet')}
+function CR(id){var r=C.risks[id];if(r)patch('risks',id,{n:NX[r.n]||'Élevée'})}
+function addR(){write('risks',uid(),{l:'Nouveau risque',n:'Moyenne',a:'',p:'',o:Date.now()})}
+
+/* ---------- indicateurs ---------- */
+var STL={g:'OK',o:'Suivi',r:'Écart'};
+function rD(){var x='<tr><th>Indicateur</th><th>Valeur</th><th>Cible</th><th></th><th>Commentaire</th><th></th></tr>';list('inds').forEach(function(d){var q="'"+d.id+"'",st=STL[d.st]?d.st:'o';
+x+='<tr><td><input value="'+e(d.n)+'" style="min-width:160px" onchange="EF(\'inds\','+q+',\'n\',this.value)"></td><td><input value="'+e(d.v)+'" onchange="EF(\'inds\','+q+',\'v\',this.value)"></td><td><input value="'+e(d.c)+'" style="min-width:120px" onchange="EF(\'inds\','+q+',\'c\',this.value)"></td><td><button class="pill '+st+'" title="Changer le statut" onclick="CD('+q+')">'+STL[st]+'</button></td><td><input value="'+e(d.cm)+'" style="min-width:240px" onchange="EF(\'inds\','+q+',\'cm\',this.value)"></td><td><button class="pill" title="Supprimer" onclick="del(\'inds\','+q+')">✕</button></td></tr>'});$('tech').innerHTML=x}
+function CD(id){var d=C.inds[id];if(d)patch('inds',id,{st:{r:'g',g:'o',o:'r'}[d.st]||'o'})}
+function addI(){write('inds',uid(),{n:'Nouvel indicateur',v:'',c:'',st:'o',cm:'',o:Date.now()})}
+
+/* ---------- composants ---------- */
+var CF=['n','q','v','i','p'];
+function rC(){['AGV','Bras'].forEach(function(t){var h='<tr><th>Composant</th><th>Qté</th><th>Tension</th><th>Courant</th><th>Poids</th><th>Bilan</th><th></th></tr>';
+list('comps').forEach(function(c){if((c.t||'AGV')!=t)return;var q="'"+c.id+"'";h+='<tr>';CF.forEach(function(k,j){h+='<td><input value="'+e(c[k])+'" style="min-width:'+(j?60:180)+'px" onchange="EF(\'comps\','+q+',\''+k+'\',this.value)"></td>'});
+h+='<td><select class="'+(c.b=='OK'?'g':c.b=='Insuffisant'?'r':'o')+'" onchange="patch(\'comps\','+q+',{b:this.value})">'+opts(['OK','Insuffisant','À vérifier'],c.b)+'</select></td><td><button class="pill" title="Supprimer" onclick="del(\'comps\','+q+')">✕</button></td></tr>'});
+$(t=='AGV'?'compA':'compB').innerHTML=h})}
+function addC(t){write('comps',uid(),{n:'Nouveau composant',q:'1',v:'',i:'',p:'',b:'À vérifier',t:t,o:Date.now()})}
+
+/* ---------- chiffres clés ---------- */
+function kpis(){var T=list('tasks'),d=T.filter(function(t){return t.s=='done'}).length,p=T.length?Math.round(100*d/T.length):0,sb=Math.round((new Date('2026-12-04')-TODAY)/864e5),red=list('inds').filter(function(x){return x.st=='r'}).length;
+$('kpis').innerHTML='<div class="card"><div class="k">'+J.length+'</div><div class="l">jalons à venir</div></div><div class="card"><div class="k">'+p+' %</div><div class="l">tâches terminées ('+d+'/'+T.length+')</div><div class="bar"><i style="width:'+p+'%"></i></div></div><div class="card"><div class="k">'+(sb>=0?'J-'+sb:'passée')+'</div><div class="l">soutenance blanche</div></div><div class="card"><div class="k">'+red+' rouge'+(red>1?'s':'')+'</div><div class="l">'+list('risks').length+' risques suivis</div></div>'}
+
+/* ---------- copie de secours / reprise ---------- */
+function exp(){var o={tasks:list('tasks').map(function(t){var x={id:t.id,w:t.w,l:t.l,s:t.s};if(t.tm)x.tm=t.tm;if(t.m)x.m=t.m;if(t.e)x.e=t.e;return x}),
+comps:list('comps').map(function(c){return[c.n,c.q,c.v,c.i,c.p,c.b,c.t]}),seances:[],rk:list('risks').map(function(r){return[r.l,r.n,r.a,r.p]}),
+ik:list('inds').map(function(d){return[d.n,d.v,d.c,d.st,d.cm]}),cons:{},har:{}};
+for(var k in C.cons)o.cons[k]=C.cons[k].txt;for(k in C.har)o.har[k]=C.har[k];$('bk').value=JSON.stringify(o)}
+function sid(x){return String(x).replace(/[^A-Za-z0-9_\-.~:@+]/g,'_').slice(0,100)||uid()}
+function impOld(){var o;try{o=JSON.parse($('bk').value);if(!o.tasks||!o.comps)throw 0}catch(x){alert('Texte invalide');return}
+if(RO){alert('Connecte-toi d’abord avec ton jeton GitHub.');return}
+if(!confirm('Remplacer TOUT le contenu partagé par ce texte ? Toute l’équipe verra le nouveau contenu.'))return;
+var N=empty();
+o.tasks.forEach(function(t,i){var d={w:t.w,l:t.l,s:t.s||'todo',o:i};if(t.tm)d.tm=t.tm;if(t.m)d.m=t.m;if(t.e)d.e=t.e;N.tasks[String(t.id||uid())]=d});
+(o.rk||[]).forEach(function(r,i){N.risks['r'+i]={l:r[0],n:r[1],a:r[2]||'',p:r[3]||'',o:i}});
+(o.ik||[]).forEach(function(d,i){N.inds['i'+i]={n:d[0],v:d[1],c:d[2],st:d[3],cm:d[4]||'',o:i}});
+o.comps.forEach(function(c,i){N.comps['c'+i]={n:c[0],q:String(c[1]),v:c[2],i:c[3],p:c[4],b:c[5],t:c[6]||(/SCS15|FE-URT|pince|6 V/i.test(c[0])?'Bras':'AGV'),o:i}});
+for(var k in (o.cons||{}))N.cons[k]={txt:o.cons[k]};for(k in (o.har||{}))N.har[k]=o.har[k];
+COLLS.forEach(function(c){Object.keys(C[c]).forEach(function(id){if(!N[c][id])PENDING.push([c,id,null])});Object.keys(N[c]).forEach(function(id){PENDING.push([c,id,N[c][id]])});C[c]=N[c]});
+redraw(true);schedule();alert('Importation lancée : le voyant en haut passe à « Enregistré » quand c’est fini.')}
+
+rJ();layout(HOME);COLLS.forEach(function(c){draw(c,true)});
+boot();
+</script></body></html>
