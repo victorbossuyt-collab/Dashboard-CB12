@@ -84,7 +84,7 @@
   "mwvb8gy69wjj": {
    "w": "Mathilde",
    "l": "Moteurs AGV : ajouter résistance au roulement et accélération en pente de 12°. Vérifier que 0,343 N·m n’est pas le couple de blocage.",
-   "s": "todo",
+   "s": "doing",
    "o": 20,
    "tm": "AGV",
    "m": "Mécanique",
