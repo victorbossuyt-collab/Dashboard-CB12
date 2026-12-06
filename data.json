@@ -315,7 +315,7 @@
  },
  "risks": {
   "r0": {
-   "l": " ",
+   "l": "Hacheur 12 → 6 V sous-dimensionné (LM2596S 3 A pour 9,18 A requis)",
    "n": "Élevée",
    "a": "Retenir un hacheur ≥ 10 A (Pololu D24V150F6 de la Revue 2) et corriger la liste",
    "p": "Bras",
