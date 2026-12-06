@@ -163,8 +163,8 @@
   },
   "mwvb8gy736iz": {
    "w": "Quantin",
-   "l": "Justifier les segments de 22 cm et 21 cm (positions de prise et de dépôt) et vérifier l’espace de travail",
-   "s": "doing",
+   "l": "Justifier les segments de 15 cm (positions de prise et de dépôt) et vérifier l’espace de travail",
+   "s": "todo",
    "o": 31,
    "tm": "Bras",
    "m": "Mécanique",
